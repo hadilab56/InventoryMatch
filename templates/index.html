@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InventoryMatch — Dashboard Rapprochement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app-bg-glow"></div>
+
+<div class="app-layout">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-title">
+        <span class="brand-name">InventoryMatch</span>
+        <span class="brand-ver">v3.0 Multi-Pass Engine</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#upload" class="nav-item active" data-view="view-upload">
+        <span class="nav-icon">📁</span>
+        <div class="nav-label-wrap">
+          <span class="nav-label">1. Import & Mapping</span>
+          <span class="nav-sub">Fichiers & Colonnes</span>
+        </div>
+        <span class="nav-badge" id="badge-upload">Attente</span>
+      </a>
+
+      <a href="#rules" class="nav-item" data-view="view-rules">
+        <span class="nav-icon">⚙️</span>
+        <div class="nav-label-wrap">
+          <span class="nav-label">2. Scénarios & Règles</span>
+          <span class="nav-sub">Matrice de correspondance</span>
+        </div>
+        <span class="nav-badge count" id="badge-rules">35</span>
+      </a>
+
+      <a href="#run" class="nav-item" data-view="view-run">
+        <span class="nav-icon">⚡</span>
+        <div class="nav-label-wrap">
+          <span class="nav-label">3. Rapprochement</span>
+          <span class="nav-sub">Moteur d'exécution</span>
+        </div>
+        <span class="nav-badge" id="badge-run">Prêt</span>
+      </a>
+
+      <a href="#results" class="nav-item disabled" data-view="view-results" id="nav-item-results">
+        <span class="nav-icon">📊</span>
+        <div class="nav-label-wrap">
+          <span class="nav-label">4. Rapport & Export</span>
+          <span class="nav-sub">Tableau de bord</span>
+        </div>
+        <span class="nav-badge" id="badge-results">Indispo.</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="server-status">
+        <span class="status-dot"></span>
+        <div class="status-info">
+          <span class="status-title">Serveur Local Flask</span>
+          <span class="status-desc">http://127.0.0.1:5000</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="main-workspace">
+
+    <!-- HEADER TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title-wrap">
+        <h1 class="topbar-title" id="page-title">1. Importation & Diagnostic des Colonnes</h1>
+        <p class="topbar-sub" id="page-sub">Chargement des bases Excel et vérification automatique du taux de recouvrement.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn-topbar-next" id="btn-next-step" hidden>
+          <span id="next-step-label">Étape Suivante</span> →
+        </button>
+      </div>
+    </header>
+
+    <div class="views-container">
+
+      <!-- ==================== VIEW 1 : IMPORT & DIAGNOSTIC ==================== -->
+      <div id="view-upload" class="view-page active">
+        
+        <!-- Section 1.1: File Dropzones -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 1.1</span>
+            <h2>Déposer les deux fichiers Excel</h2>
+            <p class="sec-desc">Fournissez la Base 1 (Comptable) et la Base 2 (Physique) au format .xlsx / .xls.</p>
+          </div>
+
+          <div class="upload-grid">
+            <div class="dropzone" data-base="base1" id="drop-base1">
+              <div class="dz-header">
+                <span class="dz-pill b1">BASE 1 — COMPTABLE</span>
+                <span class="dz-icon">☁️</span>
+              </div>
+              <div class="dz-body">
+                <p class="dz-hint">Glissez le fichier Excel ici ou <span class="dz-browse">parcourez vos dossiers</span></p>
+                <div class="dz-file" id="file-base1"></div>
+              </div>
+              <input type="file" id="input-base1" accept=".xlsx,.xls" hidden>
+            </div>
+
+            <div class="dropzone" data-base="base2" id="drop-base2">
+              <div class="dz-header">
+                <span class="dz-pill b2">BASE 2 — PHYSIQUE</span>
+                <span class="dz-icon">☁️</span>
+              </div>
+              <div class="dz-body">
+                <p class="dz-hint">Glissez le fichier Excel ici ou <span class="dz-browse">parcourez vos dossiers</span></p>
+                <div class="dz-file" id="file-base2"></div>
+              </div>
+              <input type="file" id="input-base2" accept=".xlsx,.xls" hidden>
+            </div>
+          </div>
+          <p class="upload-error" id="upload-error" hidden></p>
+        </section>
+
+        <!-- Section 1.2: File Summary -->
+        <div class="preview-row" id="preview-row" hidden>
+          <section class="section-card flex-1">
+            <div class="section-head">
+              <span class="sec-badge b1">BASE 1</span>
+              <h3 id="b1-name">Base Comptable</h3>
+            </div>
+            <div class="card-stats" id="preview-base1"></div>
+          </section>
+
+          <div class="preview-vs-badge">VS</div>
+
+          <section class="section-card flex-1">
+            <div class="section-head">
+              <span class="sec-badge b2">BASE 2</span>
+              <h3 id="b2-name">Base Physique</h3>
+            </div>
+            <div class="card-stats" id="preview-base2"></div>
+          </section>
+        </div>
+
+        <!-- Section 1.3: Column Mapping & Overlap Diagnostic -->
+        <section class="section-card" id="diag-wrap" hidden>
+          <div class="section-head">
+            <span class="sec-badge">SECTION 1.2</span>
+            <h2>Mapping des Colonnes & Taux de Recouvrement</h2>
+            <p class="sec-desc">Ajustez l'association des colonnes. Le taux de correspondance se recalcule instantanément en direct.</p>
+          </div>
+
+          <div class="diag-grid" id="diag-grid"></div>
+
+          <div class="section-footer-actions">
+            <button class="btn-primary" id="btn-goto-rules">
+              Valider le Mapping et Passer aux Scénarios →
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==================== VIEW 2 : CONFIGURATION & SCENARIOS ==================== -->
+      <div id="view-rules" class="view-page">
+
+        <!-- Section 2.1: Criteria Overview -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 2.1</span>
+            <h2>Critères de Correspondance</h2>
+            <p class="sec-desc">Les 6 critères fondamentaux utilisés pour former les scénarios d'appariement.</p>
+          </div>
+          <div class="legend" id="field-legend"></div>
+        </section>
+
+        <!-- Section 2.2: Scenario Matrix -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 2.2</span>
+            <h2>Matrice des 35 Scénarios</h2>
+            <p class="sec-desc">Sélectionnez les scénarios à activer. Ils s'exécutent en cascade par ordre de précision.</p>
+          </div>
+
+          <div class="cascade-toolbar">
+            <div class="toolbar-left">
+              <button class="btn-action" id="select-all">Tout Sélectionner</button>
+              <button class="btn-action" id="select-none">Tout Décocher</button>
+            </div>
+            <span class="scenario-count" id="scenario-count">35 / 35 sélectionnés</span>
+          </div>
+
+          <div class="cascade-table-head">
+            <span>Scénario</span>
+            <span>Critères Requis</span>
+            <span class="text-right">Passe</span>
+          </div>
+
+          <div class="cascade" id="cascade"></div>
+
+          <div class="section-footer-actions">
+            <button class="btn-primary" id="btn-goto-run">
+              Valider la Sélection et Passer au Lancement →
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==================== VIEW 3 : ENGINE & RUN ==================== -->
+      <div id="view-run" class="view-page">
+
+        <!-- Section 3.1: Pre-Run Readiness -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 3.1</span>
+            <h2>Validation Avant Lancement</h2>
+            <p class="sec-desc">Vérification de la configuration avant de démarrer l'algorithme multi-passes.</p>
+          </div>
+
+          <div class="readiness-grid">
+            <div class="readiness-item" id="check-files">
+              <span class="check-icon">❓</span>
+              <div class="check-info">
+                <span class="check-title">Fichiers Importés</span>
+                <span class="check-desc" id="check-files-desc">Base 1 et Base 2 requises</span>
+              </div>
+            </div>
+
+            <div class="readiness-item" id="check-mapping">
+              <span class="check-icon">❓</span>
+              <div class="check-info">
+                <span class="check-title">Mapping Détecté</span>
+                <span class="check-desc" id="check-mapping-desc">Colonnes associées</span>
+              </div>
+            </div>
+
+            <div class="readiness-item" id="check-scenarios">
+              <span class="check-icon">❓</span>
+              <div class="check-info">
+                <span class="check-title">Scénarios Sélectionnés</span>
+                <span class="check-desc" id="check-scenarios-desc">35 scénarios prêts</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3.2: Run Controller -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 3.2</span>
+            <h2>Exécution du Moteur</h2>
+            <p class="sec-desc">Lancement du traitement haute précision.</p>
+          </div>
+
+          <button class="btn-run" id="btn-run" disabled>
+            <span class="btn-run-icon">🚀</span>
+            <div class="btn-run-content">
+              <span class="btn-run-label">LANCER LE RAPPROCHEMENT</span>
+              <span class="btn-run-sub">— sélectionnez d'abord les deux bases —</span>
+            </div>
+          </button>
+
+          <div class="run-stage" id="run-stage" hidden>
+            <div class="run-track" id="run-track"></div>
+          </div>
+
+          <p class="run-error" id="run-error" hidden></p>
+        </section>
+
+      </div>
+
+      <!-- ==================== VIEW 4 : RESULTS & EXPORT ==================== -->
+      <div id="view-results" class="view-page">
+
+        <!-- Section 4.1: Vector & KPI Cards -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 4.1</span>
+            <h2>Indicateurs Clés & Répartition</h2>
+            <p class="sec-desc">Résultat global du rapprochement entre Base Comptable et Base Physique.</p>
+          </div>
+
+          <div class="result-vector" id="result-vector"></div>
+          <div class="stat-cards" id="stat-cards"></div>
+        </section>
+
+        <!-- Section 4.2: Scenario Distribution -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 4.2</span>
+            <h2>Contribution de Chaque Scénario</h2>
+            <p class="sec-desc">Volume de lignes rapprochées par règle de correspondance.</p>
+          </div>
+
+          <div class="scenario-bars" id="scenario-bars"></div>
+        </section>
+
+        <!-- Section 4.3: Data Samples Table -->
+        <section class="section-card">
+          <div class="section-head">
+            <span class="sec-badge">SECTION 4.3</span>
+            <h2>Inspection des Données</h2>
+            <p class="sec-desc">Visualisez les extraits de paires rapprochées et des doublons à arbitrer.</p>
+          </div>
+
+          <div class="samples-wrap">
+            <div class="samples-header">
+              <div class="samples-tabs">
+                <button class="tab-btn active" data-tab="matches">Correspondances Exactes</button>
+                <button class="tab-btn" data-tab="doubles">Doublons à Trancher</button>
+              </div>
+            </div>
+            <div class="samples-table-wrap">
+              <table class="samples-table" id="samples-table"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4.4: Export Center -->
+        <section class="section-card highlight-card">
+          <div class="section-head">
+            <span class="sec-badge green">SECTION 4.4</span>
+            <h2>Télécharger le Rapport Excel</h2>
+            <p class="sec-desc">Obtenez le fichier Excel complet contenant les onglets SYNTHESE, Rapprochement, DOUBLES et Fichiers bruts.</p>
+          </div>
+
+          <div class="download-action-wrap">
+            <button class="btn-download" id="btn-download" hidden>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger le Fichier Excel Complet (.xlsx)
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

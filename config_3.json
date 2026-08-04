@@ -1,0 +1,237 @@
+{
+  "scenarios": {
+    "S1": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "N° série",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S2": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "N° série",
+      "Rech V CC"
+    ],
+    "S3": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "N° série"
+    ],
+    "S4": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S5": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Marque"
+    ],
+    "S6": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Rech V CC"
+    ],
+    "S7": [
+      "INDEX",
+      "Numéro d'inventaire",
+      "LIB STANDARD"
+    ],
+    "S7b": [
+      "Numéro d'inventaire",
+      "LIB STANDARD"
+    ],
+    "S8": [
+      "INDEX",
+      "LIB STANDARD",
+      "N° série",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S9": [
+      "INDEX",
+      "LIB STANDARD",
+      "N° série",
+      "Rech V CC"
+    ],
+    "S10": [
+      "INDEX",
+      "LIB STANDARD",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S11": [
+      "INDEX",
+      "LIB STANDARD",
+      "N° série",
+      "Marque"
+    ],
+    "S12": [
+      "INDEX",
+      "LIB STANDARD",
+      "N° série"
+    ],
+    "S13": [
+      "INDEX",
+      "LIB STANDARD",
+      "Marque"
+    ],
+    "S14": [
+      "INDEX",
+      "LIB STANDARD",
+      "Rech V CC"
+    ],
+    "S15": [
+      "INDEX",
+      "LIB STANDARD"
+    ],
+    "S16": [
+      "LIB STANDARD",
+      "N° série",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S17": [
+      "LIB STANDARD",
+      "N° série",
+      "Rech V CC"
+    ],
+    "S18": [
+      "LIB STANDARD",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S19": [
+      "LIB STANDARD",
+      "N° série",
+      "Marque"
+    ],
+    "S20": [
+      "LIB STANDARD",
+      "N° série"
+    ],
+    "S21": [
+      "LIB STANDARD",
+      "Marque"
+    ],
+    "S22": [
+      "LIB STANDARD",
+      "Rech V CC"
+    ],
+    "S23": [
+      "LIB STANDARD"
+    ],
+    "S24": [
+      "INDEX"
+    ],
+    "S25": [
+      "INDEX",
+      "Numéro d'inventaire"
+    ],
+    "S26": [
+      "INDEX",
+      "N° série"
+    ],
+    "S27": [
+      "N° série"
+    ],
+    "S28": [
+      "Numéro d'inventaire"
+    ],
+    "S29": [
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "N° série",
+      "Rech V CC"
+    ],
+    "S30": [
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "N° série"
+    ],
+    "S31": [
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Marque",
+      "Rech V CC"
+    ],
+    "S32": [
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Marque"
+    ],
+    "S33": [
+      "Numéro d'inventaire",
+      "LIB STANDARD",
+      "Rech V CC"
+    ],
+    "S34": [
+      "Numéro d'inventaire",
+      "LIB STANDARD"
+    ],
+    "S35": [
+      "Numéro d'inventaire",
+      "Marque"
+    ]
+  },
+  "field_mapping": {
+    "Numéro d'inventaire": "VCN",
+    "LIB STANDARD": "Désignation",
+    "Marque": "Composante",
+    "N° série": "CODE EMPLACEMENT",
+    "Rech V CC": "Amortissement",
+    "INDEX": "Famille"
+  },
+  "base_detection": {
+    "base1_fields": [
+      [
+        "Famille",
+        "VCN",
+        "Société",
+        "Composante"
+      ]
+    ],
+    "base2_fields": [
+      [
+        "Famille",
+        "VCN 31/12/2025",
+        "Société",
+        "Composant"
+      ]
+    ]
+  },
+  "executions":[
+    ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S7b", "S8", "S9", "S10",
+     "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20",
+     "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30",
+     "S31", "S32", "S33", "S34", "S35"],
+    ["S29", "S30", "S31", "S32", "S33", "S34", "S35", "S28", "S27", "S26", "S25", "S24"]
+],
+  "sources": [],
+  "manual_mapping": {
+    "base1": {
+      "INDEX": "Famille",
+      "Numéro d'inventaire": "VCN",
+      "LIB STANDARD": "Désignation",
+      "N° série": "CODE EMPLACEMENT",
+      "Marque": "Composante",
+      "Rech V CC": "Amortissement"
+    },
+    "base2": {
+      "INDEX": "Famille",
+      "Numéro d'inventaire": "VCN 31/12/2025",
+      "LIB STANDARD": "Désignation",
+      "N° série": "Emplacement PH",
+      "Marque": "Composant",
+      "Rech V CC": "Amort 31/12/2025"
+    }
+  }
+}
